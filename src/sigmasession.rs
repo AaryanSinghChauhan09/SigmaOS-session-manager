@@ -1,9 +1,9 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 SigmaOS Contributors
 
 //! SigmaSession - User Session Manager
 //!
-//! SigmaSession provides user session management for SigmaOS, inspired by systemd-logind from Linux.
+//! SigmaSession provides user session management for SigmaOS, SigmaOS-native component
 
 extern crate alloc;
 

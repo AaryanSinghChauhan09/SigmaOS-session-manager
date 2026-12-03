@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS - Session Manager
-// Session management inspired by Omarchy uwsm session and Linux session systems
+// Session management SigmaOS-native component
 
 extern crate alloc;
 

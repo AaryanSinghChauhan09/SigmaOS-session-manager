@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS - Profile Manager
-// Profile management inspired by Omarchy profiles and Linux profile systems
+// Profile management SigmaOS-native component
 
 extern crate alloc;
 
