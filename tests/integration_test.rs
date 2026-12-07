@@ -1,5 +1,5 @@
 use anyhow::Result;
-use sigmaos_desktop_component::{Config, Service, ThemeManager, Theme, WindowManager, Rect};
+use sigmaos_desktop_component::{Config, Rect, Service, Theme, ThemeManager, WindowManager};
 
 #[cfg(test)]
 mod tests {
