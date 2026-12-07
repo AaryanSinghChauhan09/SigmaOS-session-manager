@@ -111,7 +111,8 @@ impl ThemeManager {
     }
 
     pub fn get_current_theme(&self) -> Option<&Theme> {
-        self.current_theme.as_ref()
+        self.current_theme
+            .as_ref()
             .and_then(|name| self.themes.get(name))
     }
 }

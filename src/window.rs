@@ -14,12 +14,19 @@ pub struct Rect {
 
 impl Rect {
     pub fn new(x: i32, y: i32, width: u32, height: u32) -> Self {
-        Rect { x, y, width, height }
+        Rect {
+            x,
+            y,
+            width,
+            height,
+        }
     }
 
     pub fn contains(&self, px: i32, py: i32) -> bool {
-        px >= self.x && px < self.x + self.width as i32 &&
-        py >= self.y && py < self.y + self.height as i32
+        px >= self.x
+            && px < self.x + self.width as i32
+            && py >= self.y
+            && py < self.y + self.height as i32
     }
 }
 
@@ -108,19 +115,19 @@ impl WindowManager {
         if !self.windows.contains_key(&id) {
             return Err("Window not found");
         }
-        
+
         // Unfocus current
         if let Some(current_id) = self.focused_window {
             if let Some(window) = self.windows.get_mut(&current_id) {
                 window.unfocus();
             }
         }
-        
+
         // Focus new
         if let Some(window) = self.windows.get_mut(&id) {
             window.focus();
         }
-        
+
         self.focused_window = Some(id);
         Ok(())
     }
@@ -133,11 +140,11 @@ impl WindowManager {
         if !self.windows.contains_key(&id) {
             return Err("Window not found");
         }
-        
+
         if self.focused_window == Some(id) {
             self.focused_window = None;
         }
-        
+
         self.windows.remove(&id);
         Ok(())
     }

@@ -34,9 +34,7 @@ pub struct FileManager {
 
 impl FileManager {
     pub fn new(path: PathBuf) -> Self {
-        FileManager {
-            current_path: path,
-        }
+        FileManager { current_path: path }
     }
 
     pub fn current_path(&self) -> &Path {
@@ -57,29 +55,30 @@ impl FileManager {
     pub fn list_directory(&self) -> FileResult<Vec<FileMetadata>> {
         let entries = std::fs::read_dir(&self.current_path)?;
         let mut files = Vec::new();
-        
+
         for entry in entries {
             let entry = entry?;
             let metadata = entry.metadata()?;
             let name = entry.file_name().to_string_lossy().to_string();
             let is_hidden = name.starts_with('.');
-            
+
             let file_meta = FileMetadata {
                 name: name.clone(),
                 path: entry.path(),
                 size: metadata.len(),
                 is_directory: metadata.is_dir(),
                 is_hidden,
-                modified: metadata.modified()
+                modified: metadata
+                    .modified()
                     .unwrap()
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap()
                     .as_secs(),
             };
-            
+
             files.push(file_meta);
         }
-        
+
         Ok(files)
     }
 
