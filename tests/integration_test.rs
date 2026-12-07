@@ -1,46 +1,22 @@
-use anyhow::Result;
-use sigmaos_session_manager::{Config, Rect, Service, Theme, ThemeManager, WindowManager};
+use sigmaos_session_manager::{Session, SessionState};
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+#[test]
+fn session_lifecycle_and_persistence() {
+    // Arrange
+    let mut s = Session::new("it-1", "carol");
+    s.seat = "seat0".into();
+    s.session_type = "x11".into();
+    s.track_app("org.example.App.desktop");
 
-    #[test]
-    fn test_config_process_aaa() -> Result<()> {
-        let config = Config::default();
-        assert!(config.process().is_ok());
-        Ok(())
-    }
+    // Act
+    s.set_state(SessionState::Locked).unwrap();
+    s.set_state(SessionState::Active).unwrap();
+    let encoded = s.encode();
+    let restored = Session::decode(&encoded).unwrap();
 
-    #[test]
-    fn test_service_lifecycle_aaa() -> Result<()> {
-        let config = Config::default();
-        let mut service = Service::new(config);
-        assert!(!service.is_running());
-        service.start()?;
-        assert!(service.is_running());
-        assert!(service.start().is_err());
-        service.stop()?;
-        assert!(!service.is_running());
-        assert!(service.stop().is_err());
-        Ok(())
-    }
-
-    #[test]
-    fn test_window_manager_aaa() -> Result<()> {
-        let mut wm = WindowManager::new();
-        let rect = Rect::new(0, 0, 800, 600);
-        let id = wm.create_window("Session Window".to_string(), rect);
-        assert!(wm.focus_window(id).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn test_theme_manager_aaa() -> Result<()> {
-        let mut tm = ThemeManager::new();
-        let theme = Theme::new("DarkTheme".to_string());
-        tm.add_theme(theme);
-        assert!(tm.set_current_theme("DarkTheme").is_ok());
-        Ok(())
-    }
+    // Assert
+    assert_eq!(restored.id, "it-1");
+    assert_eq!(restored.state, SessionState::Active);
+    assert_eq!(restored.apps, vec!["org.example.App.desktop"]);
+    assert_eq!(restored.session_type, "x11");
 }
