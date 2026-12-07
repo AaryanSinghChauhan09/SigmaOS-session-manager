@@ -11,4 +11,5 @@ principles = ["DRY", "KISS", "SOLID", "Arrange-Act-Assert", "Pristine-Sources"]
 [consolidation]
 canonical = "SigmaOS-session-manager"
 aliases = ["SigmaOS-session-manager2"]
-status = "consolidated"
+status = "canonical"
+note = "This repo is the canonical session manager; session-manager2 alias consolidated here."
