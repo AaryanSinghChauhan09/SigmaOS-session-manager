@@ -270,3 +270,12 @@ mod tests {
         assert!(Session::decode(&s.encode().replace("state=", "state=bogus\nstate=")).is_err());
     }
 }
+pub mod config;
+pub mod error;
+pub mod file;
+pub mod service;
+pub mod sigmaprofilemanager;
+pub mod sigmasession;
+pub mod sigmasessionmanager;
+pub mod theme;
+pub mod window;
