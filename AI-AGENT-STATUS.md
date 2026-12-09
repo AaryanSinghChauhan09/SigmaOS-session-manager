@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-session-manager
 - **Description:** XDG session manager (start/stop/save sessions)
-- **Implementation:** Rust crate — 10 source file(s), ~1507 LOC
+- **Implementation:** Rust crate — 10 source file(s), ~1516 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
-- **Working tree:** clean
+- **Last commit:** lib: declare previously-orphaned module files (2026-12-09)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
