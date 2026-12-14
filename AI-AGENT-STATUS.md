@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-session-manager
 - **Description:** XDG session manager (start/stop/save sessions)
-- **Implementation:** Rust crate — 10 source file(s), ~1516 LOC
+- **Implementation:** Rust crate — 10 source file(s), ~1528 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** lib: declare previously-orphaned module files (2026-12-09)
+- **Last commit:** feat: Complete Phase 3 — Session-manager component finalization (2026-12-14)
 - **Working tree:** clean
 
 ## Connection status
