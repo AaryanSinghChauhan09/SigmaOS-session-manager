@@ -1,6 +1,7 @@
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use std::fs;
+use tracing::info;
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Config {
@@ -44,7 +45,7 @@ impl Config {
         if !self.enabled {
             return Ok(());
         }
-        log::info!("Processing with log level: {}", self.log_level);
+        info!("Processing with log level: {}", self.log_level);
         Ok(())
     }
 }

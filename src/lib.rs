@@ -9,6 +9,17 @@
 use std::fmt;
 use std::path::Path;
 
+/// Initialize tracing with SIGMAOS_LOG environment variable support.
+/// Defaults to "info" if SIGMAOS_LOG is not set.
+pub fn init_tracing() {
+    let level = std::env::var("SIGMAOS_LOG").unwrap_or_else(|_| "info".to_string());
+    let filter = match tracing_subscriber::EnvFilter::try_from_default_env() {
+        Ok(f) => f,
+        Err(_) => tracing_subscriber::EnvFilter::new(&level),
+    };
+    tracing_subscriber::fmt().with_env_filter(filter).init();
+}
+
 /// Lifecycle state of a logged-in session.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SessionState {

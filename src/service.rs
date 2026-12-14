@@ -1,6 +1,6 @@
 use crate::config::Config;
 use crate::error::Result;
-use log::{error, info};
+use tracing::{error, info};
 
 pub struct Service {
     config: Config,

@@ -13,3 +13,14 @@ canonical = "SigmaOS-session-manager"
 aliases = ["SigmaOS-session-manager2"]
 status = "canonical"
 note = "This repo is the canonical session manager; session-manager2 alias consolidated here."
+
+[cross_references]
+consumed_by = [
+  "SigmaOS-desktop-environment",
+  "SigmaOS-loginmanager",
+  "SigmaOS-window-manager",
+]
+consumes = [
+  "SigmaOS-config",
+  "SigmaOS-logger",
+]
