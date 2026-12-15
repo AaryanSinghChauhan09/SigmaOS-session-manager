@@ -33,9 +33,9 @@ jobs:
       matrix:
         include:
           - target: x86_64-unknown-linux-gnu
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
           - target: aarch64-unknown-linux-gnu
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
       fail-fast: false
     
     steps:
@@ -71,9 +71,6 @@ jobs:
 
       - name: Run cargo check
         run: cargo check --target ${{ matrix.target }} --all-features --verbose
-
-      - name: Use GNU coreutils for differential tests
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends --allow-remove-essential coreutils-from-gnu
       - name: Run cargo test (no run)
         run: cargo test --target ${{ matrix.target }} --all-features --no-run --verbose
 
@@ -88,7 +85,7 @@ jobs:
 
   build-success:
     name: Component CI Status
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: always()
     needs: [component-test]
     steps:

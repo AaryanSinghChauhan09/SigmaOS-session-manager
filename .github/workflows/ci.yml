@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   fmt:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@1482605baf04d7198065d0711cf30d2f9eec0c96
@@ -22,7 +22,7 @@ jobs:
         run: cargo fmt -- --check
 
   clippy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@1482605baf04d7198065d0711cf30d2f9eec0c96
@@ -34,7 +34,7 @@ jobs:
         run: cargo clippy -- -D warnings
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@1482605baf04d7198065d0711cf30d2f9eec0c96
@@ -45,22 +45,20 @@ jobs:
         run: cargo build --verbose
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@1482605baf04d7198065d0711cf30d2f9eec0c96
         with:
           toolchain: stable
       - uses: Swatinem/rust-cache@82a92a6e3c8e285eee0aa91a7b40424c38caf202 # v2
-      - name: Use GNU coreutils for differential tests
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends --allow-remove-essential coreutils-from-gnu
       - name: Run tests
         run: cargo test --verbose
       - name: Run tests with tracing
         run: SIGMAOS_LOG=debug cargo test --verbose
 
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: rustsec/audit-check-action@94c5a81ce1dab92c2cd1836c1be7c93ee1b89ba9 # v1
