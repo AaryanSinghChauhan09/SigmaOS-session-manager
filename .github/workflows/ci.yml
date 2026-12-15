@@ -52,6 +52,8 @@ jobs:
         with:
           toolchain: stable
       - uses: Swatinem/rust-cache@82a92a6e3c8e285eee0aa91a7b40424c38caf202 # v2
+      - name: Use GNU coreutils for differential tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends --allow-remove-essential coreutils-from-gnu
       - name: Run tests
         run: cargo test --verbose
       - name: Run tests with tracing

@@ -72,6 +72,8 @@ jobs:
       - name: Run cargo check
         run: cargo check --target ${{ matrix.target }} --all-features --verbose
 
+      - name: Use GNU coreutils for differential tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends --allow-remove-essential coreutils-from-gnu
       - name: Run cargo test (no run)
         run: cargo test --target ${{ matrix.target }} --all-features --no-run --verbose
 
