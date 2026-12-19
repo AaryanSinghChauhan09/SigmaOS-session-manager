@@ -1,6 +1,6 @@
 ---
 name: sigmaos-session-manager-maintenance
-description: Maintain SigmaOS-session-manager (system): XDG session manager (start/stop/save sessions)
+description: "Maintain SigmaOS-session-manager (system): XDG session manager (start/stop/save sessions)"
 ---
 
 # SigmaOS-session-manager Maintenance & Parity Skill
