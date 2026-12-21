@@ -24,3 +24,6 @@ consumes = [
   "SigmaOS-config",
   "SigmaOS-logger",
 ]
+
+[maturity]
+status = "implemented"
