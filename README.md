@@ -5,6 +5,12 @@
 - **Implementation:** Rust crate — 10 source file(s), ~1528 non-empty LOC
 - **Tests:** `tests/` present
 
+## Status
+
+**canonical**
+
+This repo is the canonical session manager; session-manager2 alias consolidated here.
+
 ## Build & Test
 
 ```sh
