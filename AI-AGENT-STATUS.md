@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-session-manager
 - **Description:** XDG session manager (start/stop/save sessions)
-- **Implementation:** Rust — 11 source file(s), ~1550 LOC + 1 shell script(s), ~77 LOC
+- **Implementation:** Rust — 11 source file(s), ~1550 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: replace generic wiki overview with real component description (2026-12-21)
+- **Last commit:** fix: define root before repo_of so check resolves deps under set -u (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
