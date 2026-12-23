@@ -1,6 +1,7 @@
 [component]
 name = "SigmaOS-session-manager"
 description = "XDG session manager (start/stop/save sessions)"
+license = "GPL-3.0-or-later"
 version = "0.1.0"
 tier = 4
 
