@@ -1,7 +1,7 @@
 # SigmaOS-session-manager
 
 - **Description:** XDG session manager (start/stop/save sessions)
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 10 source file(s), ~1528 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-system`
